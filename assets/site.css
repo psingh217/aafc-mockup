@@ -103,10 +103,10 @@ h1+.copy,h2+.copy,h2+.lede{margin-top:clamp(20px,2.2vw,32px)}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 
 /* about */
-.about{padding-block:clamp(64px,7vw,104px) var(--section)}
-.about .text{grid-column:1/span 7}
-.about .portrait{grid-column:9/-1;position:relative;z-index:2;margin-top:calc(-1*(clamp(64px,7vw,104px) + clamp(210px,21vw,304px)))}
-.portrait img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:14% 50%}
+.about{padding-block:var(--section)}
+.about .text{grid-column:1/span 6}
+.about .portrait{grid-column:8/-1}
+.portrait img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .about h2{max-width:9em}
 .about .link{margin-top:30px}
 
@@ -366,8 +366,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 }
 @media (min-width:1121px){.sheet-nav{display:none}}
 @media (max-width:1023px){
-  .hero .lede{max-width:min(33em,58vw)}
-  .about .text{grid-column:1/span 7}.about .portrait{grid-column:9/-1}
+  .about .text{grid-column:1/span 7}.about .portrait{grid-column:8/-1}
+  .portrait img{aspect-ratio:2/3;object-position:14% 50%}
   .reach .text{grid-column:1/-1}.reach .map{grid-column:1/-1;margin-top:44px}
   .orgs p,.orgs ul{grid-column:1/-1}.orgs p{margin-bottom:16px}
   .stories .side{grid-column:6/-1}
@@ -392,7 +392,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .hero .actions{gap:14px 24px}.hero .actions .link{margin-inline:auto}
   .about .text,.about .portrait,.stories .photo,.stories .side,.awards .head,.awards .list,.essays .text,.essays .wipe,.drafts .page,.drafts .notes,.how .photo,.how .text,.services .head,.split .l,.split .r,.split.flip .l,.split.flip .r,.res h2,.res ul,.article .prose,.person .pic,.person .say,.person:nth-child(even) .pic,.person:nth-child(even) .say{grid-column:1/-1;order:0}
   .about{padding-top:var(--section)}
-  .about .portrait{margin-top:0;margin-bottom:44px;order:-1}
+  .about .portrait{margin-bottom:44px;order:-1}
+  .portrait img{aspect-ratio:1/1}
   .stories .side{margin-top:36px}
   .stories .photo{aspect-ratio:1/1.12}
   .quotes figure{align-self:start}
