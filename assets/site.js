@@ -60,14 +60,24 @@ if (wipe) {
 const map = $('.map');
 if (map) new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { map.classList.add('seen'); ob.disconnect(); } }, { threshold: .35 }).observe(map);
 
-// Services contents list follows the page
+// The contents list on Services and FAQs marks the section being read
 const toc = $$('.toc a');
 if (toc.length) {
-  const ob = new IntersectionObserver((en) => en.forEach((e) => {
-    if (!e.isIntersecting) return;
-    toc.forEach((a) => { const on = a.hash === '#' + e.target.id; a.classList.toggle('here', on); if (on) { const b = a.closest('.toc'); if (b.scrollHeight > b.clientHeight) b.scrollTo({ top: a.offsetTop - b.clientHeight / 2 }); } });
-  }), { rootMargin: '-20% 0px -70% 0px' });
-  $$('.svc').forEach((s) => ob.observe(s));
+  const box = toc[0].closest('.toc'), parts = toc.map((a) => document.getElementById(a.hash.slice(1)));
+  let now = -1, queued = false;
+  const mark = () => {
+    queued = false;
+    // A section counts once its heading reaches the spot where a click on the list would put it
+    const line = parseFloat(getComputedStyle(parts[0]).scrollMarginTop) + 24;
+    let n = 0;
+    parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= line) n = i; });
+    if (n === now) return;
+    now = n;
+    toc.forEach((a, i) => { a.classList.toggle('here', i === n); if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (box.scrollHeight > box.clientHeight) box.scrollTo({ top: toc[n].offsetTop - box.clientHeight / 2 });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); mark();
 }
 
 // Open the question a link points to
