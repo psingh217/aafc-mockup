@@ -22,21 +22,41 @@ menu.addEventListener('click', (e) => e.target.closest('a') && toggle(false));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { toggle(false); burger.focus(); } });
 matchMedia('(min-width:1121px)').addEventListener('change', (e) => e.matches && toggle(false));
 
-// Student stories
-const tabs = $$('.tabs button');
-const show = (i, focus) => {
-  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
-  $$('.quotes figure').forEach((f, n) => f.classList.toggle('on', n === i));
-  $$('.stories .photo img').forEach((f, n) => f.classList.toggle('on', n === i));
-  if (focus) tabs[i].focus({ preventScroll: true });
-};
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => show(i));
-  t.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (step) { e.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+// Tabs: click, or arrow keys once one has focus
+const tablist = (tabs, change) => {
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+    change(i); if (focus) tabs[i].focus({ preventScroll: true });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (step) { e.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+    });
   });
-});
+};
+const only = (list, i) => list.forEach((f, n) => f.classList.toggle('on', n === i));
+
+// Student stories
+tablist($$('.tabs button'), (i) => { only($$('.quotes figure'), i); only($$('.stories .photo img'), i); });
+
+// What year is your student in? The year picked is carried to the form unless the visitor already chose one there.
+const years = $$('.pick button'), yearField = $('#f-year');
+let ownYear = false;
+yearField?.addEventListener('change', () => { ownYear = true; });
+const carry = (y) => { if (yearField && !ownYear) yearField.value = y; };
+tablist(years, (i) => { only($$('.panels > div'), i); carry(years[i].textContent); });
+$$('[data-year]').forEach((a) => a.addEventListener('click', () => carry(a.dataset.year)));
+
+// Essay marks: a line in the list and its pen mark light up together
+const marks = $$('.pen g[data-mark]'), lines = $$('.marks button');
+const point = (k) => {
+  marks.forEach((m) => m.classList.toggle('on', m.dataset.mark === k));
+  lines.forEach((b) => b.setAttribute('aria-pressed', b.dataset.for === k));
+};
+lines.forEach((b) => b.addEventListener('click', () => point(b.dataset.for)));
+marks.forEach((m) => m.addEventListener('click', () => point(m.dataset.mark)));
 
 // Black and white to color
 const wipe = $('.wipe');

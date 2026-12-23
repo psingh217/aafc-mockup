@@ -190,12 +190,23 @@ h1+.copy,h2+.copy,h2+.lede{margin-top:clamp(20px,2.2vw,32px)}
 .drafts h3{font-size:clamp(1.9rem,2.9vw,2.6rem);line-height:1.08}
 .drafts .notes .copy{margin-top:18px}
 .drafts .notes h4{font:600 1.0625rem/1.4 var(--sans);margin:30px 0 14px}
-.drafts .notes li{padding:13px 0;border-top:1px solid var(--line);line-height:1.5}
+.drafts .notes li{border-top:1px solid var(--line);line-height:1.5}
 .drafts .notes li:last-child{border-bottom:1px solid var(--line)}
 .paper{position:relative;background:#fff;box-shadow:0 0 0 1px rgb(20 28 43/.09),0 28px 60px -28px rgb(20 28 43/.38);padding:clamp(28px,4.4vw,60px);aspect-ratio:1/1.02;display:flex;align-items:center}
 .paper svg{width:100%;height:auto;overflow:visible}
 .paper .t{fill:rgb(20 28 43/.15)}
 .paper .pen{fill:none;stroke:var(--brick);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pen g{cursor:pointer}
+.pen .hit{stroke:transparent;stroke-width:26;pointer-events:stroke}
+.pen .faint{opacity:.42;transition:opacity .2s var(--quick)}
+.pen .ink{stroke-width:3.4;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .15s var(--quick),stroke-dashoffset 0s .15s}
+.pen .on .ink{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .6s var(--out)}
+@media (hover:hover){.pen g:hover .faint{opacity:.75}}
+.marks button{position:relative;display:block;width:100%;border:0;background:none;padding:13px 0 13px 16px;text-align:left;line-height:1.5}
+.marks button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--brick);transform:scaleY(0);transition:transform .25s var(--out)}
+.marks [aria-pressed=true]{font-weight:600}
+.marks [aria-pressed=true]::before{transform:none}
+@media (hover:hover){.marks button:not([aria-pressed=true]):hover{color:var(--brick)}}
 .paper p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,76%);background:#fff;box-shadow:0 0 0 1px var(--line);padding:22px 24px;text-align:center;font-size:.9688rem;line-height:1.5}
 
 /* success */
@@ -207,7 +218,7 @@ h1+.copy,h2+.copy,h2+.lede{margin-top:clamp(20px,2.2vw,32px)}
 .success .copy{margin-top:clamp(24px,2.4vw,34px);max-width:33em}
 
 /* services index */
-.services .grid{align-items:end}
+.services>.grid{align-items:end}
 .services h2{grid-column:1/span 6}
 .services .lede{grid-column:7/-1;margin:0 0 .3em}
 .areas{grid-column:1/-1;margin-top:clamp(36px,4vw,60px);display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}
@@ -220,6 +231,26 @@ h1+.copy,h2+.copy,h2+.lede{margin-top:clamp(20px,2.2vw,32px)}
 .services .also,.services .all{border-top:1px solid var(--line);padding-top:26px;align-self:stretch}
 .services .also{grid-column:1/span 6;margin:0;max-width:none}
 .services .all{grid-column:7/-1;margin:0}.services .all .link{margin-top:-4px}
+
+/* what year is your student in */
+.years{margin-top:clamp(64px,7.4vw,108px)}
+.years h2{font-size:clamp(2rem,3.3vw,3rem);line-height:1.06}
+.pick{margin-top:clamp(24px,2.6vw,36px);display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink)}
+.pick button{border:0;background:#fff;min-height:56px;padding:0 10px;font-weight:600;transition:background-color .18s var(--quick),color .18s var(--quick)}
+.pick button+button{border-left:1px solid var(--ink)}
+.pick [aria-selected=true]{background:var(--navy);color:#fff}
+@media (hover:hover){.pick button:not([aria-selected=true]):hover{color:var(--brick)}}
+.panels{display:grid;margin-top:clamp(28px,3.2vw,44px)}
+.panels>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .15s var(--quick),visibility 0s .15s;align-content:start}
+.panels>.on{opacity:1;visibility:visible;transition:opacity .25s var(--quick) .08s}
+.years .say{grid-column:1/span 6;padding-right:clamp(0px,3vw,44px)}
+.years .say h3{font-size:clamp(1.65rem,2.25vw,2.1rem);line-height:1.12}
+.years .say p{margin-top:16px}.years .say .link{margin-top:22px}
+.years ul{grid-column:7/-1}
+.years li a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid var(--line);line-height:1.45;position:relative}
+.years li:first-child a{border-top:0;padding-top:4px}
+.years li svg{flex:none;width:17px;height:17px;align-self:center;transition:transform .25s var(--out)}
+@media (hover:hover){.years li a:hover{color:var(--brick)}.years li a:hover svg{transform:translateX(5px)}}
 
 /* how it works */
 .how .photo{grid-column:1/span 6;align-self:start;position:sticky;top:calc(var(--bar) + 32px)}
@@ -431,6 +462,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .map text{font-size:34px}.map .pt circle:not(.ring){r:9px}.map .home .ring{r:20px}
   .orgs{grid-template-columns:1fr;row-gap:14px}
   .success .text,.success .photo{grid-column:1/-1}.success .photo{order:-1;margin-bottom:40px}
+  .pick{grid-template-columns:repeat(6,1fr)}.pick button{grid-column:span 2}.pick button:nth-child(-n+2){grid-column:span 3}.pick button:nth-child(3){border-left:0}.pick button:nth-child(n+3){border-top:1px solid var(--ink)}
+  .years .say,.years ul{grid-column:1/-1;padding-right:0}.years ul{margin-top:26px}.years li:first-child a{border-top:1px solid var(--line);padding-top:14px}
+  .drafts .notes{display:contents}.drafts .notes>*{grid-column:1/-1}.drafts .page{order:1;margin-top:40px}.drafts .notes h4,.drafts .marks{order:2}
   .services .lede{margin-top:20px}.areas{grid-template-columns:1fr;margin-top:32px}.areas a{padding:22px 0 24px}.services .all{border-top:0;padding-top:18px}
   .how .photo{position:static}
   .families h2{grid-column:1/-1}.google{justify-self:start;margin-top:22px;flex-wrap:wrap;gap:8px 20px}
