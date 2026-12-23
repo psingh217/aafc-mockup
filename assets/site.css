@@ -308,6 +308,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .lead-in h1{font-size:clamp(2.75rem,6vw,5.4rem);max-width:13em}
 .lead-in .lede{margin-top:26px;max-width:38em}
 .lead-in .actions{margin-top:32px}
+/* a title with a long intro: the intro sits beside it, on the same edge as the column below */
+.lead-in.beside .grid{align-items:end}
+.lead-in.beside h1{grid-column:1/span 5}
+.lead-in.beside .lede{grid-column:6/-1;margin:0 0 .35em}
 .shot.wide img{aspect-ratio:16/8.4}
 .prose{max-width:66ch}
 .prose>*+*{margin-top:1.05em}
@@ -378,6 +382,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 }
 @media (min-width:1121px){.sheet-nav{display:none}}
 @media (max-width:1023px){
+  .lead-in.beside h1,.lead-in.beside .lede{grid-column:1/-1}.lead-in.beside .lede{margin-top:26px}
   .about .text{grid-column:1/span 7}.about .portrait{grid-column:8/-1}
   .portrait img{aspect-ratio:2/3;object-position:14% 50%}
   .reach .text{grid-column:1/-1}.reach .map{grid-column:1/-1;margin-top:44px}
