@@ -68,7 +68,7 @@ if (toc.length) {
   const mark = () => {
     queued = false;
     // A section counts once its heading reaches the spot where a click on the list would put it
-    const line = parseFloat(getComputedStyle(parts[0]).scrollMarginTop) + 24;
+    const line = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 108) + 24;
     let n = 0;
     parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= line) n = i; });
     if (n === now) return;
