@@ -100,6 +100,16 @@ if (toc.length) {
   addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); mark();
 }
 
+// Open or close every answer at once
+const all = $('.all');
+if (all) {
+  const qs = $$('.toc-layout details'), opened = () => qs.every((d) => d.open);
+  const name = () => { all.textContent = opened() ? 'Close all answers' : 'Open all answers'; };
+  all.hidden = false;
+  all.addEventListener('click', () => { const to = !opened(); qs.forEach((d) => { d.open = to; }); });
+  qs.forEach((d) => d.addEventListener('toggle', name));
+}
+
 // Open the question a link points to
 const openHash = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') d.open = true; };
 addEventListener('hashchange', openHash); openHash();

@@ -97,10 +97,11 @@ h1+.copy,h2+.copy,h2+.lede{margin-top:clamp(20px,2.2vw,32px)}
 .hero h1{max-width:9.3em}
 .hero .lede{max-width:33em;margin-top:clamp(18px,1.9vw,28px)}
 .hero .actions{margin-top:clamp(26px,2.6vw,38px)}
+.hero .rated{margin-top:clamp(20px,1.9vw,28px)}.hero .rated a{padding-block:6px}
 @media (prefers-reduced-motion:no-preference){
   .hero picture img{animation:settle 2.4s var(--out) both}
-  .hero h1{animation:lift .8s var(--out) both}.hero .lede,.hero .actions{animation:rise .7s var(--out) both}
-  .hero .lede{animation-delay:.08s}.hero .actions{animation-delay:.16s}
+  .hero h1{animation:lift .8s var(--out) both}.hero .lede,.hero .actions,.hero .rated{animation:rise .7s var(--out) both}
+  .hero .lede{animation-delay:.08s}.hero .actions{animation-delay:.16s}.hero .rated{animation-delay:.22s}
 }
 @keyframes settle{from{transform:scale(1.06)}}
 @keyframes lift{from{transform:translateY(14px)}}
@@ -292,7 +293,7 @@ details[open] summary i::after{transform:scaleY(0)}
 details .copy{padding:0 44px 28px 0}
 details ul{list-style:none}
 details .copy li,.prose li{position:relative;padding-left:20px}
-details .copy li+li,.prose li+li{margin-top:.45em}
+details .copy li+li,.prose li+li{margin-top:.6em}
 details .copy li::before,.prose ul>li::before{content:"";position:absolute;left:0;top:.78em;width:9px;height:1px;background:var(--brick)}
 @supports selector(::details-content){@media (prefers-reduced-motion:no-preference){
   details::details-content{height:0;overflow:clip;opacity:0;transition:height .42s var(--out),opacity .3s var(--quick),content-visibility .42s allow-discrete}
@@ -347,12 +348,19 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .lead-in.beside h1{grid-column:1/span 5}
 .lead-in.beside .lede{grid-column:6/-1;margin:0 0 .35em}
 .shot.wide img{aspect-ratio:16/8.4}
-.prose{max-width:66ch}
-.prose>*+*{margin-top:1.05em}
+/* pages people sit down and read: a size up, more air, about 75 characters a line */
+.prose,.toc-layout .copy,.article .prose{font-size:clamp(1.0625rem,1rem + .18vw,1.125rem);line-height:1.7;max-width:37.5em}
+.prose>*+*{margin-top:1.1em}
 .prose h2{font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1.12;margin-top:1.7em}
-.prose h3{margin-top:1.6em}
+.prose h3{margin-top:1.5em}
+.prose>:is(h2,h3)+*{margin-top:.75em}.prose>:is(h2,h3)+h3{margin-top:1em}
+.prose>:is(h2,h3):first-child{margin-top:0}
+.prose .end{font-size:clamp(1.5rem,2vw,1.85rem);border-top:1px solid var(--line);padding-top:1.5em;margin-top:2em}
+.prose .duo{display:flex;gap:12px;margin-block:0 2em}.prose .duo img{margin:0;height:auto;flex:0 1 auto;min-width:0}
+.prose .table.fit table{min-width:0;max-width:30em}
+.toc-m{display:none}.prose>.toc-m+*{margin-top:0}
 .prose a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.prose img{width:auto;max-width:min(100%,600px);margin-block:2em}
+.prose img{width:auto;max-width:100%}.prose figure:not(.duo){margin-block:2em}.prose figcaption{font-size:.9375rem;margin-top:10px}
 .prose ol{list-style:decimal;padding-left:1.3em}.prose ol>li{padding-left:6px}.prose li>:is(ul,ol){margin-top:.45em}
 .prose table{width:100%;border-collapse:collapse;font-size:.9688rem;line-height:1.45}
 .prose .table{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -372,6 +380,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .group>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;margin-bottom:clamp(40px,4.4vw,60px)}
 .qgroup+.qgroup{margin-top:clamp(56px,6.4vw,92px)}
 .qgroup h2{font-size:clamp(1.8rem,2.7vw,2.4rem);margin-bottom:22px}
+.qgroup:has(.all){display:flow-root}.qgroup:has(.all) h2{float:left}.all{float:right;border:0;border-radius:0;padding-inline:0;margin-top:clamp(4px,.6vw,9px)}.all~details{clear:both}
 .people{display:grid;gap:clamp(64px,7.5vw,112px)}
 .person{align-items:center}
 .person .pic{grid-column:1/span 4}.person .pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -405,8 +414,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .post p{margin-top:12px}
 .post h2 span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s var(--out)}
 @media (hover:hover){.post:hover .pic img{transform:scale(1.03)}.post:hover h2 span{background-size:100% 1px}}
-.article .prose{grid-column:3/span 8;max-width:none}
-.article .cover{width:100%;aspect-ratio:21/10;object-fit:cover}
+.article .prose{grid-column:3/span 8}.article.toc-layout .prose{grid-column:6/-1}
+.article .toc p{padding-bottom:10px}.article .toc a{padding-block:5px}.article .toc a.here{letter-spacing:-.014em}.article .toc .sub{padding-left:30px}
+.article .cover{width:100%;object-fit:cover}
+.article.section{padding-top:clamp(40px,4.6vw,72px)}
 
 /* page to page */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
@@ -432,7 +443,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .res ul{grid-column:6/-1}.res li{display:block}
   .faq .head,.faq .items{grid-column:1/-1}.faq .items{margin-top:36px}
   .contact .text{grid-column:1/-1}.contact form{grid-column:1/-1;margin-top:60px}
-  .toc-layout .toc{display:none}.toc-layout .body{grid-column:1/-1}
+  .toc-layout .toc{display:none}.toc-layout .body,.article.toc-layout .prose{grid-column:1/-1}
+  .toc-m{display:block}.prose>.toc-m+*{margin-top:2em}.toc-m summary{font:600 1.0625rem/1.4 var(--sans);letter-spacing:0}.toc-m a{display:block;padding:7px 0;text-decoration:none;line-height:1.4}.toc-m a:last-child{margin-bottom:18px}.toc-m .sub{padding-left:18px}
 }
 @media (max-width:767px){
   :root{--bar:68px;--section:76px}
@@ -440,10 +452,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .mark{font-size:1.5rem}
   .hero{height:auto;min-height:min(92svh,800px)}
   .hero picture img{object-position:50% 40%}
-  .hero::after{background:linear-gradient(180deg,rgb(14 20 34/.62) 0,rgb(14 20 34/.2) 18%,rgb(14 20 34/.06) 34%,rgb(14 20 34/.72) 60%,rgb(14 20 34/.95) 100%)}
+  .hero::after{background:linear-gradient(180deg,rgb(14 20 34/.62) 0,rgb(14 20 34/.2) 18%,rgb(14 20 34/.14) 25%,rgb(14 20 34/.58) 42%,rgb(14 20 34/.8) 60%,rgb(14 20 34/.95) 100%)}
   .hero .wrap{padding-top:calc(var(--bar) + 200px);padding-bottom:40px}
   .hero .btn,.how .btn,.send .btn{width:100%}
-  .hero .actions{gap:14px 24px}.hero .actions .link{margin-inline:auto}
+  .hero .actions{gap:14px 24px}.hero .actions .link{margin-inline:auto}.hero .rated{text-align:center}
   .about .text,.about .portrait,.stories .photo,.stories .side,.awards .head,.awards .list,.essays .text,.essays .wipe,.drafts .page,.drafts .notes,.how .photo,.how .text,.services h2,.services .lede,.services .also,.services .all,.split .l,.split .r,.split.flip .l,.split.flip .r,.res h2,.res ul,.article .prose,.person .pic,.person .say,.person:nth-child(even) .pic,.person:nth-child(even) .say{grid-column:1/-1;order:0}
   .about{padding-top:var(--section)}
   .about .portrait{margin-bottom:44px;order:-1}
