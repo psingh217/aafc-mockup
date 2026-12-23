@@ -259,7 +259,7 @@ details .copy{padding:0 44px 28px 0}
 details ul{list-style:none}
 details .copy li,.prose li{position:relative;padding-left:20px}
 details .copy li+li,.prose li+li{margin-top:.45em}
-details .copy li::before,.prose ul li::before{content:"";position:absolute;left:0;top:.78em;width:9px;height:1px;background:var(--brick)}
+details .copy li::before,.prose ul>li::before{content:"";position:absolute;left:0;top:.78em;width:9px;height:1px;background:var(--brick)}
 @supports selector(::details-content){@media (prefers-reduced-motion:no-preference){
   details::details-content{height:0;overflow:clip;opacity:0;transition:height .42s var(--out),opacity .3s var(--quick),content-visibility .42s allow-discrete}
   details[open]::details-content{height:auto;opacity:1}}}
@@ -319,8 +319,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .prose h3{margin-top:1.6em}
 .prose a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .prose img{width:auto;max-width:min(100%,600px);margin-block:2em}
-.prose ol{list-style:decimal;padding-left:1.3em}.prose ol li{padding-left:6px}
+.prose ol{list-style:decimal;padding-left:1.3em}.prose ol>li{padding-left:6px}.prose li>:is(ul,ol){margin-top:.45em}
 .prose table{width:100%;border-collapse:collapse;font-size:.9688rem;line-height:1.45}
+.prose .table{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.prose th{font-weight:600}
 .prose :is(td,th){border-top:1px solid var(--line);padding:12px 14px 12px 0;text-align:left;vertical-align:top}
 .toc-layout .toc{grid-column:1/span 4;position:sticky;top:calc(var(--bar) + 32px);align-self:start;max-height:calc(100vh - var(--bar) - 56px);overflow:auto;scrollbar-width:none}
 .toc p{font-weight:600;margin-top:26px;padding-bottom:6px}.toc p:first-child{margin-top:0}
@@ -419,6 +421,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .quotes figure{align-self:start}
   .tabs{gap:14px}.tabs .not-phone{display:none}.only-phone{display:block}
   .awards h2,.awards .head .copy{grid-column:1/-1}.awards .head .copy{margin-top:20px}
+  .prose .table{margin-right:calc(-1*var(--gutter));padding-right:var(--gutter)}.prose table{min-width:620px}.prose th[scope=row],.prose tr:first-child th:first-child{position:sticky;left:0;background:#fff;min-width:116px;padding-right:16px}
   .awards .list{margin-top:32px;display:block}.awards li:nth-child(4){border-bottom:0}
   .split .wide-crop img{aspect-ratio:5/4}
   .awards li{flex-direction:column;gap:2px}.awards li span:last-child{text-align:left}
