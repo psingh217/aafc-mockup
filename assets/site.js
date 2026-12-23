@@ -1,11 +1,11 @@
 const root = document.documentElement, $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Header: clear over the hero photo, white once it has scrolled past.
+// Header: clear only at the very top, white as soon as the page moves, so the headline never runs through the menu.
 const bar = $('.bar'), hero = $('.hero');
 if (hero) {
-  const set = () => bar.classList.toggle('clear', scrollY < hero.offsetHeight - bar.offsetHeight - 40);
-  addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
+  const set = () => bar.classList.toggle('clear', scrollY < 12);
+  addEventListener('scroll', set, { passive: true }); set();
 }
 
 // Phone menu
