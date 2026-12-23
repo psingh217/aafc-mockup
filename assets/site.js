@@ -1,0 +1,84 @@
+const root = document.documentElement, $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Header: clear over the hero photo, white once it has scrolled past.
+const bar = $('.bar'), hero = $('.hero');
+if (hero) {
+  const set = () => bar.classList.toggle('clear', scrollY < hero.offsetHeight - bar.offsetHeight - 40);
+  addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
+}
+
+// Phone menu
+const burger = $('.burger'), menu = $('.sheet-nav');
+const toggle = (open) => {
+  root.classList.toggle('menu-open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menu.inert = !open;
+};
+menu.inert = true;
+burger.addEventListener('click', () => toggle(!root.classList.contains('menu-open')));
+menu.addEventListener('click', (e) => e.target.closest('a') && toggle(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { toggle(false); burger.focus(); } });
+matchMedia('(min-width:1121px)').addEventListener('change', (e) => e.matches && toggle(false));
+
+// Student stories
+const tabs = $$('.tabs button');
+const show = (i, focus) => {
+  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+  $$('.quotes figure').forEach((f, n) => f.classList.toggle('on', n === i));
+  $$('.stories .photo img').forEach((f, n) => f.classList.toggle('on', n === i));
+  if (focus) tabs[i].focus({ preventScroll: true });
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => show(i));
+  t.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (step) { e.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+  });
+});
+
+// Black and white to color
+const wipe = $('.wipe');
+if (wipe) {
+  const input = $('input', wipe), put = (v) => wipe.style.setProperty('--x', v + '%');
+  let touched = false;
+  input.addEventListener('input', () => { touched = true; put(input.value); });
+  // One short movement the first time it is seen, so it is clear the line can be dragged.
+  if (!calm) new IntersectionObserver((en, ob) => {
+    if (!en[0].isIntersecting) return; ob.disconnect();
+    const t0 = performance.now(), run = (t) => {
+      if (touched) return;
+      const p = Math.min((t - t0) / 1900, 1), v = 50 + Math.sin(p * Math.PI * 2) * 15 * (1 - p * .35);
+      put(v); input.value = v; if (p < 1) requestAnimationFrame(run); else { put(50); input.value = 50; }
+    };
+    setTimeout(() => requestAnimationFrame((t) => run(t)), 350);
+  }, { threshold: .65 }).observe(wipe);
+}
+
+// Map points appear once
+const map = $('.map');
+if (map) new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { map.classList.add('seen'); ob.disconnect(); } }, { threshold: .35 }).observe(map);
+
+// Services contents list follows the page
+const toc = $$('.toc a');
+if (toc.length) {
+  const ob = new IntersectionObserver((en) => en.forEach((e) => {
+    if (!e.isIntersecting) return;
+    toc.forEach((a) => { const on = a.hash === '#' + e.target.id; a.classList.toggle('here', on); if (on) { const b = a.closest('.toc'); if (b.scrollHeight > b.clientHeight) b.scrollTo({ top: a.offsetTop - b.clientHeight / 2 }); } });
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  $$('.svc').forEach((s) => ob.observe(s));
+}
+
+// Open the question a link points to
+const openHash = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') d.open = true; };
+addEventListener('hashchange', openHash); openHash();
+
+// Preview form: nothing is sent from this version of the site
+const form = $('form');
+if (form) form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const p = $('[role=status]', form);
+  p.className = 'sent';
+  p.textContent = 'This is a preview of the new site, so nothing was sent. To reach Pirie today, call 919-218-4735 or email anadvisorforcollege@gmail.com.';
+});
