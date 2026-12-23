@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An Advisor for College: college admissions advising in Cary, NC</title>
+<meta name="description" content="College admissions advising from Pirie McIndoe in Cary, NC: essays, interviews, college lists and scholarships, with over 40 years in higher education.">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+/* Dealt: white-navy-tab palette and the red-hat pairing (start.mjs). The accent and the action are the
+   client's own: its cyan-blue (#1a9cd8) for marks, and the navy ink as the one filled button. */
+:root {
+  --p-bg: #ffffff; --p-surface: #f3f5f8; --p-ink: #1f2b4d; --p-muted: #5d6680;
+  --p-accent: #1a9cd8; --p-accent-ink: #ffffff; --p-action: #1f2b4d; --p-action-ink: #ffffff;
+  --p-inv-bg: #16213f; --p-inv-surface: #1d2a4c; --p-inv-ink: #ffffff; --p-inv-muted: #aab3c8;
+  --p-inv-accent: #5cc0ee; --p-inv-accent-ink: #16213f; --p-inv-action: #ffffff; --p-inv-action-ink: #16213f;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ground-bg: #e6ebf2; --ground-surface: #f3f5f8; --ground-ink: #1f2b4d; --ground-muted: #5d6680; --ground-accent: #1a9cd8;
+}
+</style>
+<style>
+/* page CSS: only inside visuals, plus the panel heights of one card group */
+
+/* hero: the two-line brand headline the client asked for, in a wider words box */
+.hero--film .hero__over > :first-child { max-width: 700px; }
+.hero--film .hero__over h1 { max-width: none; font-size: clamp(40px, 3.1vw + 10px, 60px); line-height: 1.04; }
+.hero--film .hero__over h1 span { display: block; }
+
+/* about: the portrait beside the text */
+.about-photo { aspect-ratio: 1 / 1; }
+/* steps as numbered rows */
+.steps-list .rows__name { display: flex; align-items: center; gap: var(--s-3); }
+.steps-list .step-num { flex: none; }
+.steps-list > li > p { padding-left: 44px; }
+/* faq portrait */
+.faq-photo { aspect-ratio: 1 / 1; margin-top: var(--s-6); }
+.fees-photo { aspect-ratio: 4 / 3; margin-top: var(--s-6); }
+/* tablet and phone: the long sections take two screens */
+@media (min-width: 640px) and (max-width: 1023px) { #about, #services, #process, #fees, #questions, #book { --h: 2; } }
+@media (min-width: 1024px) and (max-height: 799px) { #services { --h: 2; } }
+@media (max-width: 639px) {
+  #about, #services, #process, #fees, #reviews, #questions, #book { --hm: 2; }
+  header.nav .nav__actions { display: none !important; }
+  header.nav .nav__toggle { margin-left: auto !important; }
+}
+/* below 1024 the sections flow at their natural height: forced one- or two-screen boxes left
+   half-empty phone screens, which reads as dead space (anti-ai-design wins over the screen grid here) */
+@media (max-width: 1023px) {
+  main > section .grid.fill, main > section .grid.grid--top { align-content: start; }
+  main > section.section { height: auto !important; min-height: 0 !important; padding-top: var(--s-9); padding-bottom: var(--s-8); }
+  main > section.section > .wrap > .fill, main > section.section .group > .fill { flex: none !important; min-height: auto !important; }
+}
+@media (max-width: 639px) { main > section.section { padding-top: var(--s-8); padding-bottom: var(--s-7); } }
+/* the close's button: 640 wide on a service page */
+.close--type .btn--xl { width: min(100%, 640px); }
+
+/* the application tracker: a drawing of the colour-coded sheet Pirie keeps for each student */
+.tracker-frame { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); display: flex; align-items: center; }
+.sheet { width: 100%; background: #fff; border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(31,43,77,.06), 0 12px 32px -16px rgba(31,43,77,.18); overflow: hidden; font: 400 14px/1.35 var(--font-text); color: var(--ink); }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-5); border-bottom: 1px solid var(--line); }
+.sheet__title { font-weight: 500; font-size: 15px; }
+.sheet__meta { color: var(--muted); font-size: 13px; }
+.sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sheet th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: var(--s-3) var(--s-5); border-bottom: 1px solid var(--line); }
+.sheet td { padding: 14px var(--s-5); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.sheet tr:last-child td { border-bottom: 0; }
+.sheet td:first-child { font-weight: 500; }
+.st { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+.st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.st--done { background: #e3f3ea; color: #1d6b43; }
+.st--work { background: #fdf1dc; color: #8a5a0b; }
+.st--wait { background: #e1f1fa; color: #0f5f8a; }
+.st--todo { background: #eef0f4; color: #5d6680; }
+.sheet__foot { display: flex; gap: var(--s-5); padding: var(--s-3) var(--s-5); border-top: 1px solid var(--line); background: #fafbfc; color: var(--muted); font-size: 13px; }
+.sheet__foot b { color: var(--ink); font-weight: 500; }
+@media (max-width: 1279px) { .sheet .col-recs { display: none; } }
+@media (max-width: 639px) { .tracker-frame { padding: var(--s-4) var(--s-3); } .sheet td, .sheet th { padding-inline: var(--s-3); } .sheet .col-essays { display: none; } }
+
+/* reviews: the Google rating band, the section's picture */
+.rating-band { margin-top: 0; background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6) var(--s-7); display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; }
+.rating__top { display: flex; align-items: center; gap: var(--s-5); }
+.rating__score { font: var(--display-weight) 64px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+.rating__meta { display: grid; gap: 6px; }
+.stars { display: inline-flex; gap: 2px; color: #f5a623; }
+.stars svg { width: 20px; height: 20px; }
+.rating__count { font-size: var(--t-lead); }
+.rating__actions { display: flex; align-items: center; gap: var(--s-6); }
+.quotes-row { margin-top: var(--s-8); }
+.quotes-row .quote blockquote { font-size: 26px; line-height: 1.4; }
+.quotes-row .person { margin-top: var(--s-5); }
+@media (max-width: 639px) { .rating-band { padding: var(--s-5); } .rating__actions { flex-direction: column-reverse; align-items: flex-start; gap: var(--s-4); } .rating__score { font-size: 48px; } .quotes-row .quote blockquote { font-size: 22px; } }
+
+/* fees: the quote under the rows */
+.fee-quote { margin-top: var(--s-8) !important; }
+.fee-quote blockquote { font-size: 24px; line-height: 1.4; }
+
+/* contact lines beside the form */
+.contact-lines { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+.contact-lines div { display: grid; gap: 2px; }
+.contact-lines dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.contact-lines dd { margin: 0; font-size: var(--t-lead); }
+.contact-lines a { color: inherit; text-decoration: none; }
+.contact-lines a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.form-card { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); }
+.form-card .field :is(input, select, textarea) { background: #fff; }
+@media (max-width: 1023px) { .quotes-row { row-gap: var(--s-7); } .book-grid { row-gap: var(--s-7); } }
+@media (max-width: 639px) { .form-card { padding: var(--s-5); } }
+@media (max-width: 1023px) { .about-photo, .faq-photo { aspect-ratio: 4 / 3; } }
+/* reviews: student carousel (photos and quotes from Pirie's AAFC Marketing folder) */
+.students { margin-top: var(--s-7); }
+.students__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); margin-bottom: var(--s-5); }
+.students__head h3 { font: 500 22px/1.2 var(--font-display); margin: 0; }
+.students__nav { display: flex; gap: var(--s-3); }
+.icon-btn { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); background: transparent; color: inherit; cursor: pointer; transition: background-color .2s ease, opacity .2s ease; }
+.icon-btn:hover:not(:disabled) { background: var(--surface); }
+.icon-btn:disabled { opacity: .35; cursor: default; }
+.icon-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.students__track { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(760px, 84%); gap: var(--s-5); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.students__track::-webkit-scrollbar { display: none; }
+.students__track:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: var(--r-lg); }
+.sc { scroll-snap-align: start; }
+.sc__card { margin: 0; height: 100%; display: grid; grid-template-columns: 260px 1fr; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; }
+.sc__photo { position: relative; min-height: 320px; }
+.sc__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sc__body { padding: var(--s-6); display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-5); }
+.sc__body blockquote { margin: 0; font-size: 19px; line-height: 1.5; }
+.sc__body figcaption { display: grid; gap: 2px; }
+.sc__body figcaption .person__role { white-space: normal; }
+.sc__body { min-width: 0; }
+@media (max-width: 639px) {
+  .students__track { grid-auto-columns: 88%; gap: var(--s-4); }
+  .sc__card { grid-template-columns: minmax(0, 1fr); }
+  .sc__photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .sc__body { padding: var(--s-5); }
+  .sc__body blockquote { font-size: 17px; }
+}
+@media (prefers-reduced-motion: no-preference) { .students__track { scroll-behavior: smooth; } }
+
+</style>
+</head>
+<body>
+<!-- type: service
+     deal: hero film (no film: the poster frame without a play control), nav nav-mega, close close-type,
+           footer footer-dark, rhythm space, buttons tonal, mark ring, grounds none
+     palette white-navy-tab with the client's own blue as accent; type red-hat
+     moments: none (kind other) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>An Advisor for College</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#services">Services <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Applications</p>
+              <a href="#services">Choosing colleges<span>Schools that fit the student</span></a>
+              <a href="#services">Essays<span>Edited in the student's voice</span></a>
+              <a href="#services">Interviews<span>Admissions and scholarships</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Planning</p>
+              <a href="#services">Early planning<span>Grades 7 to 11</span></a>
+              <a href="#services">Financial aid<span>Scholarships and honors</span></a>
+              <a href="#services">SAT and ACT<span>When to test, what to send</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#fees">
+              <div class="panel"><img class="frame__img" src="assets/img/campus.jpg" alt="Students walking across a brick college campus" data-source="client" data-subject="college campus"></div>
+              <span class="t-card">Fees</span>
+              <span class="t-small muted">Pay only for what you need</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#fees">Fees</a></div>
+      <div class="nav__item"><a class="nav__link" href="#reviews">Reviews</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#book">Book a free consultation</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--film" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__media hero__fill">
+        <img src="assets/img/hero-graduates.jpg" alt="A graduate holding a diploma and cap up against a pale blue sky" style="--ly-pos: 70% 40%; --ly-pos-phone: 78% 30%" fetchpriority="high" data-source="client" data-subject="graduation">
+        <div class="hero__over">
+          <div>
+            <h1 id="hero-h"><span>Personalized guidance.</span> <span>Proven results.</span></h1>
+            <p class="hero__lead">College admissions advising from Pirie McIndoe in Cary, NC. Over 40 years in higher education and work at more than 350 colleges, put to work for your student.</p>
+            <div class="btn-row"><a class="btn btn--primary" href="#book">Book a free consultation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#services">See the services</a></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="about-h">40 years inside higher education</h2></div>
+      <div class="grid grid--top fill about-grid">
+        <div class="frame frame--photo span-5 about-photo">
+          <img class="frame__img" src="assets/img/pirie-library.jpg" alt="Pirie McIndoe in a light jacket, standing in a library" style="object-position: 50% 30%" data-source="client" data-subject="Pirie McIndoe">
+        </div>
+        <div class="span-6 start-7 stack-6">
+          <p class="t-lead">I'm Pirie McIndoe. My career has taken me to more than 350 colleges, working with presidents, provosts and directors of admissions and financial aid. I know what colleges look for, and I put that to work for your student.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Colleges from Maine to Caltech</span><p>From the University of Miami to the University of Washington.</p></li>
+            <li><span class="rows__name">Hundreds of national conferences</span><p>ACE, AACRAO, NASFAA, NACUBO and NAICU among them.</p></li>
+            <li><span class="rows__name">A coach for 35 years</span><p>Youth athletics, so high school students are familiar ground.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-5">
+          <div class="stack-4">
+            <h2 id="services-h">Help with every part of the application</h2>
+            <p class="t-lead">Pay only for the services your student needs.</p>
+          </div>
+          <ul class="rows">
+            <li><span class="rows__name">Choosing colleges</span><p>Schools that fit academically and socially, and a shorter list.</p></li>
+            <li><span class="rows__name">Essays</span><p>Edits that keep the student's own voice, usually over three drafts.</p></li>
+            <li><span class="rows__name">Interviews</span><p>Practice for Ivy League and Morehead-Cain interviews.</p></li>
+            <li><span class="rows__name">Resumes and recommendations</span><p>A resume by the end of junior year, and the right teachers asked.</p></li>
+            <li><span class="rows__name">Financial aid and scholarships</span><p>Honors colleges, scholarships and lower out-of-state tuition.</p></li>
+            <li><span class="rows__name">SAT, ACT and early planning</span><p>When to test, which scores to send, and courses from grade 7.</p></li>
+          </ul>
+        </div>
+        <div class="frame frame--photo frame--split span-6 start-7">
+          <img class="frame__img" src="assets/img/pirie-essay.jpg" alt="Pirie McIndoe going over an essay draft with a student at his table" style="object-position: 74% 50%" loading="lazy" data-source="client" data-subject="Pirie with a student">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="section-head stack-4">
+        <h2 id="process-h">Working together in 3 steps</h2>
+        <p>Every student gets a color-coded tracker of each college, essay and recommendation. Parents can open it at any time.</p>
+      </div>
+      <div class="grid grid--top fill">
+        <ol class="rows steps-list span-4">
+          <li><span class="rows__name"><span class="step-num">1</span>Talk through your goals</span><p>A free consultation to see if Pirie is the right fit, then one guaranteed fee.</p></li>
+          <li><span class="rows__name"><span class="step-num">2</span>Build the list and the plan</span><p>Pick the colleges, then set every deadline for essays, tests and recommendations.</p></li>
+          <li><span class="rows__name"><span class="step-num">3</span>Submit every application</span><p>Weekly check-ins and portal checks until the last application is in. No student has ever missed a deadline.</p></li>
+        </ol>
+        <div class="tracker-frame span-8 start-5" role="img" aria-label="A color-coded application tracker listing five colleges with deadlines and statuses">
+          <div class="sheet" aria-hidden="true">
+            <div class="sheet__head"><span class="sheet__title">Application tracker</span><span class="sheet__meta">Updated Monday</span></div>
+            <table>
+              <thead><tr><th>College</th><th>Deadline</th><th class="col-essays">Essays</th><th class="col-recs">Recommendations</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>UNC-Chapel Hill</td><td>Oct 15</td><td class="col-essays">2 of 2</td><td class="col-recs">2 of 2</td><td><span class="st st--done">Submitted</span></td></tr>
+                <tr><td>Duke</td><td>Nov 1</td><td class="col-essays">3 of 3</td><td class="col-recs">2 of 2</td><td><span class="st st--done">Submitted</span></td></tr>
+                <tr><td>Virginia</td><td>Nov 1</td><td class="col-essays">1 of 2</td><td class="col-recs">2 of 2</td><td><span class="st st--work">Final edit</span></td></tr>
+                <tr><td>NC State</td><td>Nov 1</td><td class="col-essays">1 of 1</td><td class="col-recs">1 of 2</td><td><span class="st st--wait">Rec pending</span></td></tr>
+                <tr><td>Wake Forest</td><td>Jan 1</td><td class="col-essays">0 of 2</td><td class="col-recs">0 of 2</td><td><span class="st st--todo">Not started</span></td></tr>
+              </tbody>
+            </table>
+            <div class="sheet__foot"><span><b>2</b> submitted</span><span><b>2</b> in progress</span><span><b>1</b> to start</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fees" aria-labelledby="fees-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-4">
+          <h2 id="fees-h">Fees set for each student</h2>
+          <p class="t-lead">Preset packages can cost thousands for services a student never uses. After the free consultation, Pirie quotes one guaranteed fee for what your student needs.</p>
+          <div class="frame frame--photo fees-photo"><img class="frame__img" src="assets/img/books.jpg" alt="A stack of hardcover books on a table" style="object-position: 70% 50%" loading="lazy" data-source="client" data-subject="books"></div>
+        </div>
+        <div class="span-6 start-7 stack-6">
+          <ul class="rows">
+            <li><span class="rows__name">First consultation</span><p>See if Pirie is the right fit before you commit.</p><span class="rows__value">Free</span></li>
+            <li><span class="rows__name">Your student's services</span><p>Only the services chosen, at one guaranteed fee.</p><span class="rows__value">Quoted</span></li>
+            <li><span class="rows__name">Five or six applications</span><p>The usual time from the college list to the last submission.</p><span class="rows__value">10 to 12 hours</span></li>
+          </ul>
+          <figure class="quote fee-quote">
+            <blockquote>“I was admitted to many schools and chose to attend UVA. The depth of knowledge he has in higher education, and in business, is exceptional.”</blockquote>
+            <div class="person"><span class="avatar" aria-hidden="true">RP</span><span><span class="person__name">Riley P.</span> <span class="person__role">University of Virginia, class of 2022</span></span></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="reviews-h">Reviews from Triangle families</h2></div>
+      <div class="rating-band">
+        <div class="rating__top">
+          <img class="ic ic-40" src="assets/icons/google-icon.svg" alt="Google" width="39" height="40">
+          <span class="rating__score">5.0</span>
+          <span class="rating__meta"><span class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="rating__count">155 reviews on Google</span></span>
+        </div>
+        <div class="rating__actions">
+          <a class="link" href="https://search.google.com/local/writereview?placeid=ChIJwzLPdDTtrIkRS8OTuQKhdlU" target="_blank" rel="noopener">Write a review</a>
+          <a class="btn btn--secondary" href="https://search.google.com/local/reviews?placeid=ChIJwzLPdDTtrIkRS8OTuQKhdlU" target="_blank" rel="noopener">Read the reviews on Google</a>
+        </div>
+      </div>
+      <div class="students" aria-roledescription="carousel" aria-label="Student testimonials">
+        <div class="students__head">
+          <h3>From his students</h3>
+          <div class="students__nav">
+            <button class="icon-btn" type="button" data-dir="-1" aria-label="Previous student" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="icon-btn" type="button" data-dir="1" aria-label="Next student"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <ul class="students__track" tabindex="0">
+          <li class="sc" id="sc-andrea">
+            <figure class="sc__card">
+              <div class="sc__photo"><img src="assets/img/student-andrea.jpg" alt="Andrea C. sitting on a brick wall in a Carolina T-shirt" style="object-position: 50% 30%" loading="lazy" data-source="client" data-subject="Andrea C."></div>
+              <div class="sc__body">
+                <blockquote>“Mr. McIndoe understands every aspect of the college admissions process. I applied to many elite schools all over the country and he had been to all of them. His insights were invaluable to me. He helped me apply for many scholarships and spent countless hours preparing me for the intense interviews, and it was worth the effort!”</blockquote>
+                <figcaption><span class="person__name">Andrea C.</span> <span class="person__role">UNC Morehead-Cain Scholar, 2024</span></figcaption>
+              </div>
+            </figure>
+          </li>
+          <li class="sc" id="sc-ben">
+            <figure class="sc__card">
+              <div class="sc__photo"><img src="assets/img/student-ben.jpg" alt="Ben P. in an NC State sweatshirt beside the wolf statue on campus" style="object-position: 60% 40%" loading="lazy" data-source="client" data-subject="Ben P."></div>
+              <div class="sc__body">
+                <blockquote>“Mr. McIndoe was knowledgeable about every part of the process. He kept me on track, so it was never very stressful. After studying at UNC Charlotte for a year, Mr. McIndoe helped me with my transfer application to NC State … Even today, he is fully invested in my success.”</blockquote>
+                <figcaption><span class="person__name">Ben P.</span> <span class="person__role">Green Hope HS 2020, NC State 2024</span></figcaption>
+              </div>
+            </figure>
+          </li>
+          <li class="sc" id="sc-grace">
+            <figure class="sc__card">
+              <div class="sc__photo"><img src="assets/img/student-grace.jpg" alt="Grace G. smiling outdoors" style="object-position: 50% 25%" loading="lazy" data-source="client" data-subject="Grace G."></div>
+              <div class="sc__body">
+                <blockquote>“I was so stressed out thinking about college applications. Mr. McIndoe was patient and set aside so much time to help me. He answered every question and made the process so much easier. He paid attention to every detail … and his suggested edits to my essays made them much stronger. I could not be happier!”</blockquote>
+                <figcaption><span class="person__name">Grace G.</span> <span class="person__role">Panther Creek HS, 2022</span></figcaption>
+              </div>
+            </figure>
+          </li>
+          <li class="sc" id="sc-riley">
+            <figure class="sc__card">
+              <div class="sc__photo"><img src="assets/img/student-riley.jpg" alt="Riley P. on the lawn in front of the Rotunda at the University of Virginia" style="object-position: 50% 40%" loading="lazy" data-source="client" data-subject="Riley P."></div>
+              <div class="sc__body">
+                <blockquote>“Mr. McIndoe provided invaluable guidance through the entire college application process. I was admitted to many schools and chose to attend UVA. The depth of knowledge he has in higher education, and in business, is exceptional.”</blockquote>
+                <figcaption><span class="person__name">Riley P.</span> <span class="person__role">University of Virginia, 2022</span></figcaption>
+              </div>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-4 stack-4">
+          <h2 id="questions-h">Questions parents ask</h2>
+          <p class="t-lead">Straight answers on timing, testing and essays.</p>
+          <div class="frame frame--photo faq-photo"><img class="frame__img" src="assets/img/pirie-student.jpg" alt="Pirie McIndoe talking a student through his application at a laptop" style="object-position: 62% 40%" loading="lazy" data-source="client" data-subject="Pirie McIndoe"></div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>When should my student start?</h3><p>By the spring of junior year for most students. For top tier schools, start in seventh or eighth grade, so courses and activities can be planned before high school.</p></div>
+          <div class="faq__item"><h3>Can you get my child into an Ivy, Duke or Stanford?</h3><p>Not necessarily. These schools turn away qualified students every year, some with perfect scores. I make sure the application is the best it can be. I make no guarantees.</p></div>
+          <div class="faq__item"><h3>Should we send SAT scores when testing?</h3><p>No. Keep every score private and release only the ones you want when you apply. Most schools superscore the SAT, so weaker results never need to go out.</p></div>
+          <div class="faq__item"><h3>Can an essay be too good?</h3><p>Yes. An essay that reads like Hemingway beside a modest verbal score raises a red flag. I edit to keep each essay in the student's own voice and watch for AI phrasing.</p></div>
+          <div class="faq__item"><h3>Does every student need an advisor?</h3><p>No. A strong student applying to schools well within reach may only need decent essays. Help pays off most for top tier schools, honors colleges and scholarships.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5">
+          <h2 id="book-h">Book a free consultation</h2>
+          <p class="t-lead" style="margin-top: var(--s-4)">Tell Pirie about your student. He will call or email to set up a time.</p>
+          <dl class="contact-lines">
+            <div><dt>Call or text</dt><dd><a href="tel:+19192184735">1-919-218-4735</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:anadvisorforcollege@gmail.com">anadvisorforcollege@gmail.com</a></dd></div>
+            <div><dt>Hours</dt><dd>Monday to Friday, 8 am to 9 pm<br>Saturday and Sunday, 9 am to 7 pm</dd></div>
+            <div><dt>Based in</dt><dd>Cary, NC</dd></div>
+          </dl>
+        </div>
+        <div class="form-card span-6 start-7">
+          <form class="form" method="post" action="mailto:anadvisorforcollege@gmail.com" enctype="text/plain">
+            <label class="field">Your name<input name="name" autocomplete="name" required></label>
+            <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+            <label class="field">Phone<input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="field">Student's grade
+              <select name="grade"><option>Grade 7 or 8</option><option>Grade 9</option><option>Grade 10</option><option selected>Grade 11</option><option>Grade 12</option><option>In college</option></select>
+            </label>
+            <label class="field field--full">What would you like help with?<textarea name="message" rows="4"></textarea></label>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Book a free consultation</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Talk with Pirie about your student</h2>
+        <p class="t-small muted">The first consultation is free.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#book">Book a free consultation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>An Advisor for College</a>
+          <p class="footer__lede">College admissions advising in Cary, NC, from Pirie McIndoe.</p>
+        </div>
+        <div class="span-2 footer__col"><h4>Services</h4><ul><li><a href="#services">Choosing colleges</a></li><li><a href="#services">Essays</a></li><li><a href="#services">Interviews</a></li><li><a href="#fees">Fees</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>About</h4><ul><li><a href="#about">Pirie McIndoe</a></li><li><a href="#process">How it works</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Help</h4><ul><li><a href="#questions">Questions</a></li><li><a href="#book">Consultation</a></li><li><a href="#process">Deadlines</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Follow</h4><ul><li><a href="https://www.facebook.com/An-Advisor-For-College-107774587455700" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/anadvisorforcollege/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@anadvisorforcollege" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 An Advisor for College</span>
+        <span>Google and the Google logo are trademarks of Google LLC.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+document.querySelectorAll('.students').forEach(function (root) {
+  var track = root.querySelector('.students__track');
+  var prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]');
+  function step() { var c = track.querySelector('.sc'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; }
+  function sync() { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; }
+  [prev, next].forEach(function (b) { b.addEventListener('click', function () { track.scrollBy({ left: step() * Number(b.dataset.dir) }); }); });
+  track.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); sync();
+});
+</script>
+</body>
+</html>
